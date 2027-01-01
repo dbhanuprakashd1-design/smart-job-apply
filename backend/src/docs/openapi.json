@@ -1,0 +1,97 @@
+
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Smart Job Apply API",
+    "version": "1.0.0",
+    "description": "API documentation for the Smart Job Apply Automation System."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000",
+      "description": "Local Express Backend"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Health",
+      "description": "Backend health monitoring"
+    }, {
+    "name": "Authentication",
+    "description": "User registration and authentication"
+  }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "tags": ["Health"],
+        "summary": "Check backend health",
+        "responses": {
+          "200": {
+            "description": "Backend is running successfully",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Smart Job Apply API is running successfully",
+                  "service": "Smart Job Apply Backend",
+                  "status": "OK"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+  "post": {
+    "tags": ["Authentication"],
+    "summary": "Register a new user",
+    "description": "Creates a new user account and securely hashes the password.",
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "required": ["fullName", "email", "password"],
+            "properties": {
+              "fullName": {
+                "type": "string",
+                "example": "Bhanu Prakash"
+              },
+              "email": {
+                "type": "string",
+                "format": "email",
+                "example": "bhanu@example.com"
+              },
+              "password": {
+                "type": "string",
+                "format": "password",
+                "minLength": 8,
+                "example": "ExamplePass123!"
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "201": {
+        "description": "User registered successfully"
+      },
+      "400": {
+        "description": "Invalid registration details"
+      },
+      "409": {
+        "description": "Email already registered"
+      },
+      "500": {
+        "description": "Server error"
+      }
+    }
+  }
+}
+
+  }
+}
