@@ -7,9 +7,35 @@ const rateLimit = require("express-rate-limit");
 const healthRoutes = require("./routes/health.routes");
 const authRoutes = require("./routes/auth.routes");
 const openapiSpec = require("./docs/openapi.json");
-
+const session = require("express-session");
+const MySQLStore = require("express-mysql-session")(session);
+const jobsRoutes = require("./routes/jobs.routes");
 const app = express();
+const dashboardRoutes = require("./routes/dashboard.routes");
+const sessionStore = new MySQLStore({
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT || 3306),
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  createDatabaseTable: true,
+});
 
+app.use(
+  session({
+    name: process.env.SESSION_NAME || "smart_job_apply.sid",
+    secret: process.env.SESSION_SECRET,
+    store: sessionStore,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+      maxAge: 24 * 60 * 60 * 1000,
+    },
+  })
+);
 app.use(helmet());
 
 app.use(
@@ -37,5 +63,7 @@ app.get("/api/docs/openapi.json", (req, res) => {
 // API routes
 app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/jobs", jobsRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 module.exports = app;
