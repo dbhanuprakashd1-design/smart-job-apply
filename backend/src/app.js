@@ -12,6 +12,8 @@ const MySQLStore = require("express-mysql-session")(session);
 const jobsRoutes = require("./routes/jobs.routes");
 const app = express();
 const dashboardRoutes = require("./routes/dashboard.routes");
+const automationRoutes = require("./routes/automation.routes");
+
 const sessionStore = new MySQLStore({
   host: process.env.DB_HOST,
   port: Number(process.env.DB_PORT || 3306),
@@ -65,5 +67,6 @@ app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/jobs", jobsRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/automation", automationRoutes);
 
 module.exports = app;
